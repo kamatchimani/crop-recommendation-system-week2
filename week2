@@ -1,0 +1,29 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+
+data = {
+    "Nitrogen": [90, 50, 40, 60, 80, 100],
+    "Phosphorus": [40, 30, 20, 50, 60, 40],
+    "Potassium": [40, 20, 30, 40, 50, 30],
+    "Temperature": [22, 25, 30, 20, 18, 24],
+    "Humidity": [80, 60, 65, 70, 90, 85],
+    "Rainfall": [200, 100, 80, 150, 220, 180],
+    "Crop": ["Rice", "Wheat", "Maize", "Barley", "Rice", "Sugarcane"]
+}
+
+df = pd.DataFrame(data)
+
+X = df.drop("Crop", axis=1)
+y = df["Crop"]
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+model = RandomForestClassifier()
+model.fit(X_train, y_train)
+
+sample = [[85, 40, 35, 23, 82, 190]]  # N, P, K, Temperature, Humidity, Rainfall
+prediction = model.predict(sample)
+
+print("Recommended Crop:", prediction[0])
